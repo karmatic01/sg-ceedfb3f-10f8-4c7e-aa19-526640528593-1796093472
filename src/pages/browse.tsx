@@ -11,10 +11,9 @@ import Link from "next/link";
 
 type PlaylistOrPodcast = {
   id: string;
-  title: string;
+  name: string;
   description: string;
   genre: string;
-  followers: number;
   type: "playlist" | "podcast";
   curator_name: string;
 };
@@ -36,43 +35,39 @@ export default function BrowsePage() {
         .from("playlists")
         .select(`
           id,
-          title,
+          name,
           description,
           genre,
-          followers,
           profiles!playlists_curator_id_fkey(full_name)
         `)
-        .eq("is_active", true);
+        .eq("accepting_submissions", true);
 
       // Load podcasts
       const { data: podcasts } = await supabase
         .from("podcasts")
         .select(`
           id,
-          title,
+          name,
           description,
-          genre,
-          followers,
+          category,
           profiles!podcasts_curator_id_fkey(full_name)
         `)
-        .eq("is_active", true);
+        .eq("accepting_submissions", true);
 
       const allItems: PlaylistOrPodcast[] = [
         ...(playlists || []).map(p => ({
           id: p.id,
-          title: p.title,
+          name: p.name,
           description: p.description || "",
           genre: p.genre || "Various",
-          followers: p.followers || 0,
           type: "playlist" as const,
           curator_name: (p.profiles as any)?.full_name || "Unknown"
         })),
         ...(podcasts || []).map(p => ({
           id: p.id,
-          title: p.title,
+          name: p.name,
           description: p.description || "",
-          genre: p.genre || "Various",
-          followers: p.followers || 0,
+          genre: p.category || "Various",
           type: "podcast" as const,
           curator_name: (p.profiles as any)?.full_name || "Unknown"
         }))
@@ -87,7 +82,7 @@ export default function BrowsePage() {
   };
 
   const filteredItems = items.filter(item => {
-    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          item.genre.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesFilter = filter === "all" || item.type === filter;
     return matchesSearch && matchesFilter;
@@ -167,7 +162,7 @@ export default function BrowsePage() {
 
                       <div>
                         <h3 className="font-display font-semibold text-xl mb-2 group-hover:text-accent transition-colors">
-                          {item.title}
+                          {item.name}
                         </h3>
                         <p className="text-sm text-muted-foreground line-clamp-2">
                           {item.description}
@@ -175,10 +170,6 @@ export default function BrowsePage() {
                       </div>
 
                       <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Users className="w-4 h-4" />
-                          <span>{item.followers.toLocaleString()}</span>
-                        </div>
                         <div className="flex items-center gap-1">
                           <TrendingUp className="w-4 h-4" />
                           <span>{item.genre}</span>
