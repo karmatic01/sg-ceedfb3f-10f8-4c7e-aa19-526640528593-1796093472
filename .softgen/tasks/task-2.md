@@ -1,11 +1,11 @@
 ---
 title: Artist Submission Flow
-status: todo
+status: done
 priority: high
 type: feature
 tags: [artist, submission]
 created_by: agent
-created_at: 2026-07-19T08:54:47Z
+created_at: 2026-07-19T08:54:48Z
 position: 2
 ---
 
