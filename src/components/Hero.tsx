@@ -34,14 +34,14 @@ export function Hero() {
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Button size="lg" className="glow-accent font-semibold text-base h-12 px-8" asChild>
-              <Link href="/signup">
-                Start Submitting
+              <Link href="/browse">
+                Browse Playlists
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="font-semibold text-base h-12 px-8 border-primary/30 hover:border-primary" asChild>
-              <Link href="/browse">
-                Browse Playlists
+              <Link href="/login">
+                Login to Submit
               </Link>
             </Button>
           </div>

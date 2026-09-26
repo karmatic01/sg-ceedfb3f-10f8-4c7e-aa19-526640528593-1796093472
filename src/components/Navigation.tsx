@@ -26,9 +26,6 @@ export function Navigation() {
           <Button variant="ghost" size="sm" asChild>
             <Link href="/login">Login</Link>
           </Button>
-          <Button size="sm" className="glow-accent" asChild>
-            <Link href="/signup">Sign Up</Link>
-          </Button>
         </div>
       </div>
     </nav>
