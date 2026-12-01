@@ -39,11 +39,6 @@ export function Hero() {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="font-semibold text-base h-12 px-8 border-primary/30 hover:border-primary" asChild>
-              <Link href="/login">
-                Login to Submit
-              </Link>
-            </Button>
           </div>
 
           {/* Stats */}

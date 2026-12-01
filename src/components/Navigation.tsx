@@ -21,12 +21,6 @@ export function Navigation() {
             How It Works
           </Link>
         </div>
-
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/login">Login</Link>
-          </Button>
-        </div>
       </div>
     </nav>
   );
